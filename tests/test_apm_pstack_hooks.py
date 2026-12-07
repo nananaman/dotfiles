@@ -527,6 +527,37 @@ class PstackHookCompatibilityTest(unittest.TestCase):
         self.assertEqual([], changes)
         self.assertEqual(before, {p: p.read_bytes() for p in self.home.rglob("*.json")})
 
+    def test_09178_supplies_root_for_codex_fork_hook(self):
+        hook = "hooks/session-start.sh"
+        sheet = "skills/setup-pstack/scripts/read-sheet.sh"
+        (self.package / ".claude-plugin/plugin.json").write_text('{"name":"pstack","version":"0.9.178"}')
+        (self.package / sheet).write_bytes(b"updated sheet parser")
+        exported = self.home / ".codex/hooks/pstack" / hook
+        config = self.home / ".codex/hooks.json"
+        sidecar = self.home / ".codex/apm-hooks.json"
+        for file, entry in ((config, ("hooks", "SessionStart")), (sidecar, ("SessionStart",))):
+            data = json.loads(file.read_text())
+            entries = data
+            for key in entry:
+                entries = entries[key]
+            entries[1]["matcher"] += "|fork"
+            file.write_text(json.dumps(data))
+        claude = self.home / ".claude/settings.json"
+        claude_sidecar = self.home / ".claude/apm-hooks.json"
+        owners = json.loads(claude_sidecar.read_text())
+        owners["SessionStart"].pop()
+        claude_sidecar.write_text(json.dumps(owners))
+        before = claude.read_bytes()
+        hashes = {**module.HASHES, hook: hashlib.sha256(exported.read_bytes()).hexdigest(),
+                  sheet: hashlib.sha256((self.package / sheet).read_bytes()).hexdigest()}
+
+        with patch.object(module, "HASHES_09178", hashes):
+            self.apply()
+            self.assertEqual([], module.plan(self.home, self.package))
+
+        self.assertEqual(before, claude.read_bytes())
+        self.assertEqual(self.unrelated, json.loads(config.read_text())["hooks"]["SessionStart"][0])
+
     def test_09149_rejects_old_source_without_writing(self):
         (self.package / ".claude-plugin/plugin.json").write_text('{"name":"pstack","version":"0.9.149"}')
         (self.package / "hooks/session-start.sh").write_bytes(self.current_script)
