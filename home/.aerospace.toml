@@ -214,9 +214,9 @@ run = "layout floating"
 if.app-id = "company.thebrowser.Browser"
 run = ["move-node-to-workspace A"]
 
-# ワークスペースA: Ghostty
+# ワークスペースA: Rex
 [[on-window-detected]]
-if.app-id = "com.mitchellh.ghostty"
+if.app-id = "com.superlogical.rex"
 run = ["move-node-to-workspace A", "layout tiling"]
 
 # ワークスペースZ: Slack
