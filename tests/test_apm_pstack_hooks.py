@@ -528,9 +528,15 @@ class PstackHookCompatibilityTest(unittest.TestCase):
         self.assertEqual(before, {p: p.read_bytes() for p in self.home.rglob("*.json")})
 
     def test_09178_supplies_root_for_codex_fork_hook(self):
+        self.assert_supplies_root_for_codex_fork_hook("0.9.178")
+
+    def test_09179_supplies_root_for_codex_fork_hook(self):
+        self.assert_supplies_root_for_codex_fork_hook("0.9.179")
+
+    def assert_supplies_root_for_codex_fork_hook(self, version):
         hook = "hooks/session-start.sh"
         sheet = "skills/setup-pstack/scripts/read-sheet.sh"
-        (self.package / ".claude-plugin/plugin.json").write_text('{"name":"pstack","version":"0.9.178"}')
+        (self.package / ".claude-plugin/plugin.json").write_text(json.dumps({"name": "pstack", "version": version}))
         (self.package / sheet).write_bytes(b"updated sheet parser")
         exported = self.home / ".codex/hooks/pstack" / hook
         config = self.home / ".codex/hooks.json"
