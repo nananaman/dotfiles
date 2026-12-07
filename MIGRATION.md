@@ -32,7 +32,8 @@ mise の symlink / template 機能で配置する。独自のリンク管理実�
 | Git、git-lfs、zsh | macOS は brew、WSL は apt |
 | silicon、HackGen Nerd Font | bootstrap brew / brew-cask |
 | azure-cli、colima、container、Docker 関連、qemu | macOS の bootstrap brew |
-| 1password-cli、Ghostty | macOS の bootstrap brew-cask |
+| 1password-cli | macOS の bootstrap brew-cask |
+| Ghostty | macOS の bootstrap brew-cask で Rex（`rex-app`）を導入 |
 | AeroSpace、Orca | `scripts/Brewfile` を Homebrew CLI で適用（native DSL 非対応） |
 | mise 自体 | Nix 外で導入。2026.9.5 以降が必要 |
 | nixfmt | Nix 宣言の撤去に伴い常用対象から除外 |

@@ -60,7 +60,6 @@ run = [
 "~/.config/sheldon/plugins.toml" = { source = "home/.config/sheldon/plugins.toml", mode = "symlink" }
 "~/.config/nvim" = { source = "home/.config/nvim", mode = "symlink-each" }
 "~/.config/git" = { source = "home/.config/git", mode = "symlink-each" }
-"~/.config/ghostty/config" = { source = "home/.config/ghostty/config", mode = "symlink" }
 "~/.config/lazygit" = { source = "home/.config/lazygit", mode = "symlink-each" }
 "~/.config/cspell" = { source = "home/.config/cspell", mode = "symlink-each" }
 "~/.config/sql-formatter" = { source = "home/.config/sql-formatter", mode = "symlink-each" }
@@ -95,9 +94,6 @@ run = [
 "~/.colima/_templates/default.yaml" = { source = "home/.colima/_templates/default.yaml", mode = "symlink", variants = [
   { os = "macos" },
 ] }
-"~/Library/Application Support/com.mitchellh.ghostty/config" = { source = "home/.config/ghostty/config", mode = "symlink", variants = [
-  { os = "macos" },
-] }
 "~/.docker/cli-plugins/docker-buildx" = { source = "/opt/homebrew/opt/docker-buildx/bin/docker-buildx", mode = "symlink", variants = [
   { os = "macos" },
 ] }
@@ -118,7 +114,7 @@ run = [
 "brew:silicon" = "latest"
 "brew-cask:font-hackgen-nerd" = "latest"
 "brew-cask:1password-cli" = { os = "macos" }
-"brew-cask:ghostty" = { os = "macos" }
+"brew-cask:rex-app" = { os = "macos" }
 "apt:git" = { os = "linux" }
 "apt:git-lfs" = { os = "linux" }
 "apt:zsh" = { os = "linux" }
