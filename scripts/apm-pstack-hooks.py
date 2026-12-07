@@ -47,12 +47,19 @@ HASHES_09146 = {
 }
 
 
+HASHES_09178 = {
+    **HASHES_09146,
+    "hooks/session-start.sh": "233b8388f7ba0371cbd00a617e33d3cf2749e4808b0c0b568a1bd2dd12cff529",
+    "skills/setup-pstack/scripts/read-sheet.sh": "9c502108e938df774dff6480ab9096c56dabc3676d0075761c17c68fd41cec59",
+}
+
+
 def plan(home, package_root, source=SOURCE, claude_config_dir=None):
     """Return only verified pstack entry replacements, without writing or executing hooks."""
     manifest = json.loads((package_root / ".claude-plugin/plugin.json").read_text())
-    if manifest.get("name") != "pstack" or manifest.get("version") not in ("0.9.114", "0.9.120", "0.9.126", "0.9.129", "0.9.130", "0.9.132", "0.9.133", "0.9.137", "0.9.138", "0.9.143", "0.9.145", "0.9.146", "0.9.149"):
-        raise ValueError("expected reviewed pstack 0.9.114, 0.9.120, 0.9.126, 0.9.129, 0.9.130, 0.9.132, 0.9.133, 0.9.137, 0.9.138, 0.9.143, 0.9.145, 0.9.146 or 0.9.149")
-    hashes = {"0.9.126": HASHES_09126, "0.9.129": HASHES_09129, "0.9.130": HASHES_09130, "0.9.132": HASHES_09130, "0.9.133": HASHES_09130, "0.9.137": HASHES_09137, "0.9.138": HASHES_09137, "0.9.143": HASHES_09137, "0.9.145": HASHES_09145, "0.9.146": HASHES_09146, "0.9.149": HASHES_09146}.get(manifest["version"], HASHES)
+    if manifest.get("name") != "pstack" or manifest.get("version") not in ("0.9.114", "0.9.120", "0.9.126", "0.9.129", "0.9.130", "0.9.132", "0.9.133", "0.9.137", "0.9.138", "0.9.143", "0.9.145", "0.9.146", "0.9.149", "0.9.178"):
+        raise ValueError("expected reviewed pstack 0.9.114, 0.9.120, 0.9.126, 0.9.129, 0.9.130, 0.9.132, 0.9.133, 0.9.137, 0.9.138, 0.9.143, 0.9.145, 0.9.146, 0.9.149 or 0.9.178")
+    hashes = {"0.9.126": HASHES_09126, "0.9.129": HASHES_09129, "0.9.130": HASHES_09130, "0.9.132": HASHES_09130, "0.9.133": HASHES_09130, "0.9.137": HASHES_09137, "0.9.138": HASHES_09137, "0.9.143": HASHES_09137, "0.9.145": HASHES_09145, "0.9.146": HASHES_09146, "0.9.149": HASHES_09146, "0.9.178": HASHES_09178}.get(manifest["version"], HASHES)
     for relative, expected in hashes.items():
         if hashlib.sha256((package_root / relative).read_bytes()).hexdigest() != expected:
             raise ValueError(f"pstack source changed: {relative}; review the pinned compatibility fix")
@@ -72,7 +79,10 @@ def plan(home, package_root, source=SOURCE, claude_config_dir=None):
             raise ValueError(f"ambiguous {runtime} pstack hook ownership")
         owned_count += 1
         entry = owned[0]
-        if entry.get("matcher") != "startup|resume|clear|compact" or len(entry.get("hooks", [])) != 1:
+        matcher = "startup|resume|clear|compact"
+        if runtime == "codex" and manifest["version"] == "0.9.178":
+            matcher += "|fork"
+        if entry.get("matcher") != matcher or len(entry.get("hooks", [])) != 1:
             raise ValueError(f"unexpected {runtime} pstack hook shape")
         hook = entry["hooks"][0]
         exported = directory / "hooks/pstack/hooks/session-start.sh"
