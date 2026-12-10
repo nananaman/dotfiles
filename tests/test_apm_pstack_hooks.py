@@ -539,6 +539,9 @@ class PstackHookCompatibilityTest(unittest.TestCase):
     def test_supplies_root_for_codex_fork_hook_09184(self):
         self.assert_supplies_root_for_codex_fork_hook("0.9.184")
 
+    def test_supplies_root_for_codex_fork_hook_09185(self):
+        self.assert_supplies_root_for_codex_fork_hook("0.9.185")
+
     def assert_supplies_root_for_codex_fork_hook(self, version):
         hook = "hooks/session-start.sh"
         sheet = "skills/setup-pstack/scripts/read-sheet.sh"
