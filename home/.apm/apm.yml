@@ -25,7 +25,7 @@ dependencies:
     - path: ~/ghq/github.com/nananaman/skills/plugin/skills/sakura-cloud-workflows
     - nananaman/skills/plugin/skills/skill-maintenance#3e067f262e8fb97cc7333cd12ac35ff209f3643e
     - path: ~/ghq/github.com/nananaman/skills/plugin/skills/skill-workbench
-    - path: ~/ghq/github.com/nananaman/skills/plugin/skills/test-writing-style
+    - nananaman/skills/plugin/skills/test-writing-style#59d7d4b6cada17d3569072a9923131c040de53b5
     - path: ~/ghq/github.com/nananaman/skills/plugin/skills/update-skills
     - stablyai/orca/skills/orca-cli#af82126058de7ff0864f4cfb0ed347914595de91
     - stablyai/orca/skills/computer-use#af82126058de7ff0864f4cfb0ed347914595de91

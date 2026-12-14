@@ -13,7 +13,7 @@ PSTACK_DEPENDENCY = """    - git: michael-denyer/pstack-claude
 MAINTENANCE_REF = "nananaman/skills/plugin/skills/skill-maintenance#3e067f262e8fb97cc7333cd12ac35ff209f3643e"
 SUPPLEMENT = {"apm-usage", "apple-container", "chouge-changelog", "chouge-git", "chouge-writing",
               "excalidraw", "nono-sandbox-maintenance", "sakura-cloud-eventbus", "sakura-cloud-webaccel",
-              "sakura-cloud-workflows", "skill-workbench", "test-writing-style", "update-skills"}
+              "sakura-cloud-workflows", "skill-workbench", "update-skills"}
 RETIRED_APM = {"create-pr", "draft-prd", "polish-prd", "draft-design-doc",
                "polish-design-doc", "task-breakdown", "create-plan", "review-plan", "review-diff-code",
                "implement", "tdd", "grilling", "handoff"}
@@ -27,6 +27,7 @@ class AgentDistributionContractTest(unittest.TestCase):
         self.assertEqual(SUPPLEMENT, local_skills)
         self.assertIn(PSTACK_DEPENDENCY, manifest)
         self.assertIn("    - " + MAINTENANCE_REF, manifest)
+        self.assertIn("    - nananaman/skills/plugin/skills/test-writing-style#59d7d4b6cada17d3569072a9923131c040de53b5\n", manifest)
         self.assertFalse(any("plugin/skills/" + name + "\n" in manifest for name in RETIRED_APM))
         tasks = tomllib.loads((ROOT / "mise.toml").read_text())["tasks"]
         self.assertEqual("apm install -g --dry-run", tasks["apm-plan"]["run"])
