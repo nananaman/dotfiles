@@ -7,7 +7,7 @@ import unittest
 ROOT = Path(__file__).resolve().parents[1]
 PSTACK_DEPENDENCY = """    - git: michael-denyer/pstack-claude
       path: plugins/pstack
-      ref: 843f044e93e711ab78a4dbbf617570ca0873f676
+      ref: e7a33843782be4657b28b1207c24a51cb722d96e
       targets: [codex]
 """
 MAINTENANCE_REF = "nananaman/skills/plugin/skills/skill-maintenance#3e067f262e8fb97cc7333cd12ac35ff209f3643e"
@@ -40,7 +40,7 @@ class AgentDistributionContractTest(unittest.TestCase):
 
         self.assertEqual(["claude", "codex", "agent-skills"], re.findall(r"  - (.+)", target_block))
         self.assertIn("path: ~/.apm/packages/textlint-ai", manifest)
-        self.assertEqual(5, len(re.findall(r"stablyai/orca/skills/[^\s]+#af82126058de7ff0864f4cfb0ed347914595de91", manifest)))
+        self.assertNotIn("stablyai/orca/skills/", manifest)
         self.assertIn("humanlayer/skills/plugins/show-me/skills/show-me#3c2629142c5d437428269b1b722b08c0b87f574d", manifest)
 
     def test_shared_instructions_are_common_and_models_have_their_own_source(self):
