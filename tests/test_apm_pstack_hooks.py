@@ -551,6 +551,9 @@ class PstackHookCompatibilityTest(unittest.TestCase):
     def test_supplies_root_for_codex_fork_hook_101(self):
         self.assert_supplies_root_for_codex_fork_hook("1.0.1")
 
+    def test_supplies_root_for_codex_fork_hook_102(self):
+        self.assert_supplies_root_for_codex_fork_hook("1.0.2")
+
     def assert_supplies_root_for_codex_fork_hook(self, version):
         hook = "hooks/session-start.sh"
         sheet = "skills/setup-pstack/scripts/read-sheet.sh"
@@ -575,7 +578,7 @@ class PstackHookCompatibilityTest(unittest.TestCase):
         hashes = {**module.HASHES, hook: hashlib.sha256(exported.read_bytes()).hexdigest(),
                   sheet: hashlib.sha256((self.package / sheet).read_bytes()).hexdigest()}
 
-        with patch.object(module, "HASHES_09188" if version in ("0.9.188", "1.0.0", "1.0.1") else "HASHES_09178", hashes):
+        with patch.object(module, "HASHES_09188" if version in ("0.9.188", "1.0.0", "1.0.1", "1.0.2") else "HASHES_09178", hashes):
             self.apply()
             self.assertEqual([], module.plan(self.home, self.package))
 
