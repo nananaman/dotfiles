@@ -63,9 +63,9 @@ HASHES_09188 = {
 def plan(home, package_root, source=SOURCE, claude_config_dir=None):
     """Return only verified pstack entry replacements, without writing or executing hooks."""
     manifest = json.loads((package_root / ".claude-plugin/plugin.json").read_text())
-    if manifest.get("name") != "pstack" or manifest.get("version") not in ("0.9.114", "0.9.120", "0.9.126", "0.9.129", "0.9.130", "0.9.132", "0.9.133", "0.9.137", "0.9.138", "0.9.143", "0.9.145", "0.9.146", "0.9.149", "0.9.178", "0.9.179", "0.9.181", "0.9.184", "0.9.185", "0.9.188", "1.0.0", "1.0.1"):
-        raise ValueError("expected reviewed pstack 0.9.114, 0.9.120, 0.9.126, 0.9.129, 0.9.130, 0.9.132, 0.9.133, 0.9.137, 0.9.138, 0.9.143, 0.9.145, 0.9.146, 0.9.149, 0.9.178, 0.9.179, 0.9.181, 0.9.184, 0.9.185, 0.9.188, 1.0.0 or 1.0.1")
-    hashes = {"0.9.126": HASHES_09126, "0.9.129": HASHES_09129, "0.9.130": HASHES_09130, "0.9.132": HASHES_09130, "0.9.133": HASHES_09130, "0.9.137": HASHES_09137, "0.9.138": HASHES_09137, "0.9.143": HASHES_09137, "0.9.145": HASHES_09145, "0.9.146": HASHES_09146, "0.9.149": HASHES_09146, "0.9.178": HASHES_09178, "0.9.179": HASHES_09178, "0.9.181": HASHES_09178, "0.9.184": HASHES_09178, "0.9.185": HASHES_09178, "0.9.188": HASHES_09188, "1.0.0": HASHES_09188, "1.0.1": HASHES_09188}.get(manifest["version"], HASHES)
+    if manifest.get("name") != "pstack" or manifest.get("version") not in ("0.9.114", "0.9.120", "0.9.126", "0.9.129", "0.9.130", "0.9.132", "0.9.133", "0.9.137", "0.9.138", "0.9.143", "0.9.145", "0.9.146", "0.9.149", "0.9.178", "0.9.179", "0.9.181", "0.9.184", "0.9.185", "0.9.188", "1.0.0", "1.0.1", "1.0.2"):
+        raise ValueError("expected reviewed pstack 0.9.114, 0.9.120, 0.9.126, 0.9.129, 0.9.130, 0.9.132, 0.9.133, 0.9.137, 0.9.138, 0.9.143, 0.9.145, 0.9.146, 0.9.149, 0.9.178, 0.9.179, 0.9.181, 0.9.184, 0.9.185, 0.9.188, 1.0.0, 1.0.1 or 1.0.2")
+    hashes = {"0.9.126": HASHES_09126, "0.9.129": HASHES_09129, "0.9.130": HASHES_09130, "0.9.132": HASHES_09130, "0.9.133": HASHES_09130, "0.9.137": HASHES_09137, "0.9.138": HASHES_09137, "0.9.143": HASHES_09137, "0.9.145": HASHES_09145, "0.9.146": HASHES_09146, "0.9.149": HASHES_09146, "0.9.178": HASHES_09178, "0.9.179": HASHES_09178, "0.9.181": HASHES_09178, "0.9.184": HASHES_09178, "0.9.185": HASHES_09178, "0.9.188": HASHES_09188, "1.0.0": HASHES_09188, "1.0.1": HASHES_09188, "1.0.2": HASHES_09188}.get(manifest["version"], HASHES)
     for relative, expected in hashes.items():
         if hashlib.sha256((package_root / relative).read_bytes()).hexdigest() != expected:
             raise ValueError(f"pstack source changed: {relative}; review the pinned compatibility fix")
@@ -86,7 +86,7 @@ def plan(home, package_root, source=SOURCE, claude_config_dir=None):
         owned_count += 1
         entry = owned[0]
         matcher = "startup|resume|clear|compact"
-        if runtime == "codex" and manifest["version"] in ("0.9.178", "0.9.179", "0.9.181", "0.9.184", "0.9.185", "0.9.188", "1.0.0", "1.0.1"):
+        if runtime == "codex" and manifest["version"] in ("0.9.178", "0.9.179", "0.9.181", "0.9.184", "0.9.185", "0.9.188", "1.0.0", "1.0.1", "1.0.2"):
             matcher += "|fork"
         if entry.get("matcher") != matcher or len(entry.get("hooks", [])) != 1:
             raise ValueError(f"unexpected {runtime} pstack hook shape")
